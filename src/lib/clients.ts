@@ -1,6 +1,23 @@
 import type { ClientMeta, ClientType } from "../types/client";
 
 export const CLIENT_REGISTRY: ClientMeta[] = [
+  // ── Shared skill stores ──────────────────────────────────────────────────
+  {
+    id: "agent-skills-shared",
+    name: "Agent Skills (Shared)",
+    type: "Framework",
+    docsUrl: "https://agentskills.io",
+    configPath: null,
+    configPathWin: null,
+    configPathLinux: null,
+    configKey: "",
+    configFormat: "json",
+    detection: { kind: "none" },
+    supportedTransports: [],
+    supportsSkills: true,
+    skillsPath: "~/.agents/skills",
+  },
+
   // ── Anthropic ────────────────────────────────────────────────────────────
   {
     id: "claude-desktop",
@@ -104,6 +121,9 @@ export const CLIENT_REGISTRY: ClientMeta[] = [
     isSharedFile: true,
     detection: { kind: "app_bundle", path: "/Applications/Codex.app", pathWin: "%LOCALAPPDATA%\\Programs\\Codex\\Codex.exe" },
     supportedTransports: ["stdio", "remote-mcp"],
+    supportsSkills: true,
+    skillsPath: "~/.codex/skills",
+    npxAgentId: "codex",
   },
   {
     id: "chatgpt",
@@ -272,6 +292,36 @@ export const CLIENT_REGISTRY: ClientMeta[] = [
     supportedTransports: ["stdio", "sse", "streamable-http"],
     supportsSkills: true,
     skillsPath: "~/.copilot/skills",
+  },
+  {
+    id: "trae",
+    name: "Trae",
+    type: "IDE",
+    docsUrl: "https://www.trae.ai/docs",
+    configPath: "~/Library/Application Support/Trae/User/mcp.json",
+    configPathWin: "%APPDATA%\\Trae\\User\\mcp.json",
+    configPathLinux: null,
+    configKey: "mcpServers",
+    configFormat: "json",
+    detection: { kind: "app_bundle", path: "/Applications/Trae.app", pathWin: "%LOCALAPPDATA%\\Programs\\Trae\\Trae.exe" },
+    supportedTransports: ["stdio", "sse"],
+    supportsSkills: true,
+    skillsPath: "~/.trae/skills",
+  },
+  {
+    id: "trae-cn",
+    name: "Trae CN",
+    type: "IDE",
+    docsUrl: "https://www.trae.com.cn/docs",
+    configPath: "~/Library/Application Support/Trae CN/User/mcp.json",
+    configPathWin: "%APPDATA%\\Trae CN\\User\\mcp.json",
+    configPathLinux: null,
+    configKey: "mcpServers",
+    configFormat: "json",
+    detection: { kind: "app_bundle", path: "/Applications/Trae CN.app", pathWin: "%LOCALAPPDATA%\\Programs\\Trae CN\\Trae CN.exe" },
+    supportedTransports: ["stdio", "sse"],
+    supportsSkills: true,
+    skillsPath: "~/.trae-cn/skills",
   },
 ];
 
