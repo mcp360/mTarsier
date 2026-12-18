@@ -132,6 +132,14 @@ pub static MARKETPLACE: &[MarketplaceDef] = &[
         env_keys: &[],
         arg_params: &[],
     },
+    MarketplaceDef {
+        id: "healthvietnam",
+        name: "Health Vietnam",
+        command: "npx",
+        args: &["-y", "mcp-remote", "https://healthvietnam.com/mcp"],
+        env_keys: &[],
+        arg_params: &[],
+    },
     // ── Data ───────────────────────────────────────────────────────────────────
     MarketplaceDef {
         id: "postgres",

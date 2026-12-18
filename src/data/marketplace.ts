@@ -417,6 +417,18 @@ export const MARKETPLACE_SERVERS: MarketplaceServer[] = [
       { id: "323l56VqJQw", title: "Context7 MCP Tutorial: Get Instant RAG for Your AI Coders", type: "video" as const },
     ],
   },
+  {
+    id: "healthvietnam",
+    name: "Health Vietnam",
+    description:
+      "Read-only clinical calculators (41 tools), ICD-10/WHO ATC medical hubs, and 8-language medical guides via zero-auth Remote MCP (non-diagnostic; avoid PHI).",
+    publisher: "Health Vietnam",
+    category: "AI",
+    command: "npx",
+    args: ["-y", "mcp-remote", "https://healthvietnam.com/mcp"],
+    remoteUrl: "https://healthvietnam.com/mcp",
+    docsUrl: "https://github.com/healthvietnam/healthvietnam.com/tree/main/mcp",
+  },
 
   // ── Data ───────────────────────────────────────────────────────────────────
   {
